@@ -35,6 +35,11 @@ Then add:
 <quico>A</quico>
 ```
 
+## Demo Pages
+
+- Local build demo: `demo/index.html`
+- Published CDN demo: `demo/online.html` (loads `https://unpkg.com/@zenberry/quico@latest/dist/quico.js`)
+
 ## Behavior
 
 - Uses the first glyph only (`<quico>AB</quico>` becomes `A`).

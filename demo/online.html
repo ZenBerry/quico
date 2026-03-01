@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quico Online Demo</title>
+    <script src="https://unpkg.com/@zenberry/quico@latest/dist/quico.js"></script>
+    <quico>Q</quico>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+        background: #0f1115;
+        color: #eceff4;
+      }
+
+      .card {
+        width: min(760px, 92vw);
+        padding: 2rem;
+        border-radius: 18px;
+        background: #171a20;
+        border: 1px solid #2b313c;
+      }
+
+      code {
+        padding: 0.2rem 0.45rem;
+        border-radius: 6px;
+        background: #0d1016;
+        border: 1px solid #242a35;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Quico Online Demo</h1>
+      <p>This page uses the published package from unpkg:</p>
+      <p><code>https://unpkg.com/@zenberry/quico@latest/dist/quico.js</code></p>
+      <p>Change the tag value in this file to test other icons:</p>
+      <p><code>&lt;quico&gt;1&lt;/quico&gt;</code></p>
+    </div>
+  </body>
+</html>
