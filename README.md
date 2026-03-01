@@ -11,7 +11,7 @@ Quico reads the first character inside `<quico>`, draws a transparent PNG favico
 ## Install
 
 ```bash
-npm install quico
+npm install @zenberry/quico
 ```
 
 ## Usage
@@ -19,14 +19,14 @@ npm install quico
 ### Script tag
 
 ```html
-<script src="https://unpkg.com/quico/dist/quico.js"></script>
+<script src="https://unpkg.com/@zenberry/quico/dist/quico.js"></script>
 <quico>1</quico>
 ```
 
 ### Bundler
 
 ```js
-import "quico";
+import "@zenberry/quico";
 ```
 
 Then add:
