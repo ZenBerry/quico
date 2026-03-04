@@ -6,7 +6,7 @@ Generate a favicon from a single HTML tag:
 <quico>1</quico>
 ```
 
-Quico reads the first character inside `<quico>`, draws a transparent PNG favicon (soft light circle + centered black character), and applies it to the active page.
+Quico reads the first character inside `<quico>`, draws a transparent PNG favicon (white circle with a black border + centered black character), and applies it to the active page.
 
 ## Install
 
@@ -54,7 +54,9 @@ window.Quico.set("7");          // force a new character
 window.Quico.refresh();         // re-read <quico> from the DOM
 window.Quico.configure({
   iconSize: 256,
-  circleColor: "rgba(236,236,236,0.95)",
+  circleColor: "#ffffff",
+  circleBorderWidth: 2,
+  circleBorderColor: "#000000",
   textColor: "#000",
   loadRoboto: true
 });
@@ -66,12 +68,13 @@ window.Quico.configure({
 {
   iconSize: 256,
   circleScale: 0.44,
-  circleColor: "rgba(236, 236, 236, 0.95)",
+  circleColor: "#ffffff",
+  circleBorderWidth: 2,
+  circleBorderColor: "#000000",
   textColor: "#000000",
   fontFamily: 'Roboto, "Helvetica Neue", Arial, sans-serif',
   fontWeight: 700,
   textScale: 0.56,
-  textYOffsetScale: 0.015,
   loadRoboto: true
 }
 ```

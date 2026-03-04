@@ -10,12 +10,13 @@
   var defaults = {
     iconSize: 256,
     circleScale: 0.44,
-    circleColor: "rgba(236, 236, 236, 0.95)",
+    circleColor: "#ffffff",
+    circleBorderWidth: 2,
+    circleBorderColor: "#000000",
     textColor: "#000000",
     fontFamily: 'Roboto, "Helvetica Neue", Arial, sans-serif',
     fontWeight: 700,
     textScale: 0.56,
-    textYOffsetScale: 0.015,
     loadRoboto: true
   };
 
@@ -141,22 +142,41 @@
 
     var center = size / 2;
     var radius = size * Number(settings.circleScale || defaults.circleScale);
+    var borderWidth = Number(settings.circleBorderWidth);
+    if (!Number.isFinite(borderWidth) || borderWidth < 0) {
+      borderWidth = Number(defaults.circleBorderWidth);
+    }
+
     ctx.beginPath();
     ctx.arc(center, center, radius, 0, Math.PI * 2);
     ctx.closePath();
     ctx.fillStyle = settings.circleColor;
     ctx.fill();
+    if (borderWidth > 0) {
+      ctx.lineWidth = borderWidth;
+      ctx.strokeStyle = settings.circleBorderColor;
+      ctx.stroke();
+    }
 
     ctx.fillStyle = settings.textColor;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
     var fontSize = Math.round(size * Number(settings.textScale || defaults.textScale));
     ctx.font = settings.fontWeight + " " + fontSize + "px " + settings.fontFamily;
-    ctx.fillText(
-      character,
-      center,
-      center + size * Number(settings.textYOffsetScale || defaults.textYOffsetScale)
-    );
+    var metrics = ctx.measureText(character);
+    var left = Number.isFinite(metrics.actualBoundingBoxLeft) ? metrics.actualBoundingBoxLeft : 0;
+    var right = Number.isFinite(metrics.actualBoundingBoxRight)
+      ? metrics.actualBoundingBoxRight
+      : metrics.width;
+    var ascent = Number.isFinite(metrics.actualBoundingBoxAscent)
+      ? metrics.actualBoundingBoxAscent
+      : fontSize * 0.5;
+    var descent = Number.isFinite(metrics.actualBoundingBoxDescent)
+      ? metrics.actualBoundingBoxDescent
+      : fontSize * 0.5;
+    var textX = center + (left - right) / 2;
+    var textY = center + (ascent - descent) / 2;
+    ctx.fillText(character, textX, textY);
 
     return canvas.toDataURL("image/png");
   }
