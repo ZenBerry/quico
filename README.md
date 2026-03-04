@@ -3,7 +3,7 @@
 Generate a favicon from a single HTML tag:
 
 ```html
-<quico>1</quico>
+<quico>i</quico>
 ```
 
 Quico reads the first character inside `<quico>`, draws a transparent PNG favicon (white circle with a black border + centered black character), and applies it to the active page.
@@ -20,7 +20,7 @@ npm install @zenberry/quico
 
 ```html
 <script src="https://unpkg.com/@zenberry/quico/dist/quico.js"></script>
-<quico>1</quico>
+<quico>i</quico>
 ```
 
 ### Bundler
@@ -55,7 +55,7 @@ window.Quico.refresh();         // re-read <quico> from the DOM
 window.Quico.configure({
   iconSize: 256,
   circleColor: "#ffffff",
-  circleBorderWidth: 2,
+  circleBorderWidth: 24,
   circleBorderColor: "#000000",
   textColor: "#000",
   loadRoboto: true
@@ -69,7 +69,7 @@ window.Quico.configure({
   iconSize: 256,
   circleScale: 0.44,
   circleColor: "#ffffff",
-  circleBorderWidth: 2,
+  circleBorderWidth: 24,
   circleBorderColor: "#000000",
   textColor: "#000000",
   fontFamily: 'Roboto, "Helvetica Neue", Arial, sans-serif',

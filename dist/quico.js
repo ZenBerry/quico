@@ -11,7 +11,7 @@
     iconSize: 256,
     circleScale: 0.44,
     circleColor: "#ffffff",
-    circleBorderWidth: 2,
+    circleBorderWidth: 24,
     circleBorderColor: "#000000",
     textColor: "#000000",
     fontFamily: 'Roboto, "Helvetica Neue", Arial, sans-serif',
